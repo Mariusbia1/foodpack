@@ -642,7 +642,7 @@ export function LegalPage({ title }) {
                 <p>Au Bénin, nous acceptons les modes de règlement suivants :</p>
                 <ul className="list-disc pl-5 space-y-1 text-black/70">
                   <li><b>Mobile Money :</b> MTN Moov Money ou Celtiis Cash (avant expédition ou au coursier).</li>
-                  <li><b>Espèces :</b> Au comptoir lors du retrait direct dans nos dépôts à Cotonou ou Parakou.</li>
+                  <li><b>Espèces :</b> Au comptoir lors du retrait direct à notre dépôt à Parakou.</li>
                   <li><b>Virement bancaire :</b> Réservé aux commandes institutionnelles et entreprises sur facture proforma.</li>
                 </ul>
               </section>
@@ -700,7 +700,7 @@ export function LegalPage({ title }) {
                   <span>Retrait direct sans frais au dépôt</span>
                 </h2>
                 <p>
-                  Les clients disposant de leur propre moyen de transport peuvent opter pour le <b>retrait direct gratuit</b> dans nos points de stockage à Cotonou ou Parakou après confirmation préalable de la disponibilité de leur commande.
+                  Les clients disposant de leur propre moyen de transport peuvent opter pour le <b>retrait direct gratuit</b> dans notre point de stockage à Parakou après confirmation préalable de la disponibilité de leur commande.
                 </p>
               </section>
 
