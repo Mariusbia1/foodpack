@@ -56,51 +56,51 @@ export default function SEO({
   // Product specific schema
   const productSchema = productData
     ? {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: productData.name,
-        image: Array.isArray(productData.images) && productData.images.length > 0 ? productData.images : [imageUrl],
-        description: productData.shortDescription || productData.description || description,
-        brand: {
-          '@type': 'Brand',
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: productData.name,
+      image: Array.isArray(productData.images) && productData.images.length > 0 ? productData.images : [imageUrl],
+      description: productData.shortDescription || productData.description || description,
+      brand: {
+        '@type': 'Brand',
+        name: 'FOODPACK by Maurelle',
+      },
+      offers: {
+        '@type': 'Offer',
+        url: canonicalUrl,
+        priceCurrency: 'XOF',
+        price: productData.price || 0,
+        availability:
+          productData.stockStatus === 'Rupture'
+            ? 'https://schema.org/OutOfStock'
+            : 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@type': 'Organization',
           name: 'FOODPACK by Maurelle',
         },
-        offers: {
-          '@type': 'Offer',
-          url: canonicalUrl,
-          priceCurrency: 'XOF',
-          price: productData.price || 0,
-          availability:
-            productData.stockStatus === 'Rupture'
-              ? 'https://schema.org/OutOfStock'
-              : 'https://schema.org/InStock',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@type': 'Organization',
-            name: 'FOODPACK by Maurelle',
-          },
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: productData.rating || 4.9,
-          reviewCount: productData.ratingCount || 28,
-        },
-      }
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: productData.rating || 4.9,
+        reviewCount: productData.ratingCount || 28,
+      },
+    }
     : null
 
   // Breadcrumbs schema
   const breadcrumbsSchema =
     breadcrumbs && Array.isArray(breadcrumbs)
       ? {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: breadcrumbs.map((item, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: item.name,
-            item: item.url?.startsWith('http') ? item.url : `${BASE_DOMAIN}${item.url}`,
-          })),
-        }
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url?.startsWith('http') ? item.url : `${BASE_DOMAIN}${item.url}`,
+        })),
+      }
       : null
 
   const activeSchema = schema || productSchema || defaultOrganizationSchema
